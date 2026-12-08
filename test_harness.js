@@ -134,3 +134,15 @@ TestRunner.runSelect = function () {
   this.run(choice);
   return choice;
 };
+
+var WinIBWPlugins = typeof WinIBWPlugins === 'undefined' ? [] : WinIBWPlugins;
+
+WinIBWPlugins.push({
+    id: 'testrunner',
+    requires: [{ id: 'notify' }],
+    isReady: function () {
+        return typeof TestRunner !== 'undefined' && TestRunner !== null &&
+            typeof TestRunner.run === 'function' &&
+            typeof TestRunner.runSelect === 'function';
+    }
+});
